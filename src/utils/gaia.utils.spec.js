@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { accountState, approvalLabel, reportReasonLabel, requestedMediaLabel, verificationLabel } from "./gaia.utils";
+import { accountState, approvalLabel, isChildSafetyReport, reportReasonLabel, requestedMediaLabel, verificationLabel } from "./gaia.utils";
 
 describe("gaia.utils", () => {
   it("donne la priorité au bannissement, puis à la suspension, puis à la validation", () => {
@@ -17,6 +17,13 @@ describe("gaia.utils", () => {
     expect(requestedMediaLabel({ requestedAudio: true, requestedVideo: true })).toBe("audio + vidéo");
     expect(requestedMediaLabel({ requestedAudio: false, requestedVideo: true })).toBe("vidéo");
     expect(requestedMediaLabel({ requestedAudio: true, requestedVideo: false })).toBe("audio");
+  });
+
+  it("reconnaît et traduit le motif « personne mineure », prioritaire", () => {
+    expect(reportReasonLabel("Minor")).toBe("Personne mineure ou contenu impliquant une personne mineure");
+    expect(isChildSafetyReport({ reason: "Minor" })).toBe(true);
+    expect(isChildSafetyReport({ reason: "Spam" })).toBe(false);
+    expect(isChildSafetyReport({ reason: "Harassment" })).toBe(false);
   });
 
   it("garde la valeur brute pour un libellé inconnu", () => {

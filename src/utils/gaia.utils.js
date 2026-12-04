@@ -8,6 +8,7 @@ const REPORT_REASON = {
   InappropriateContent: "Contenu inapproprié",
   Spam: "Spam",
   Other: "Autre",
+  Minor: "Personne mineure ou contenu impliquant une personne mineure",
 };
 const VERIFICATION = {
   Open: "En attente de l'envoi",
@@ -19,6 +20,8 @@ const VERIFICATION = {
 
 export const approvalLabel = (status) => APPROVAL[status] || status;
 export const reportReasonLabel = (reason) => REPORT_REASON[reason] || reason;
+// Un signalement qui concerne une personne mineure se traite avant tous les autres (l'API les place déjà en tête).
+export const isChildSafetyReport = (report) => report.reason === "Minor";
 export const verificationLabel = (status) => VERIFICATION[status] || status;
 
 // Un seul état « principal » par compte, du plus grave au moins grave : banni > suspendu > validation.
