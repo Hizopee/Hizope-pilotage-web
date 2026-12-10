@@ -98,6 +98,7 @@
                 <a href="#" @click.prevent="selectUser(r.reported.userId)"><strong>{{ r.reported.displayName }}</strong></a>
                 <span v-if="r.reported.isBanned" class="g-badge banned">banni</span>
               </span>
+              <span v-if="isChildSafetyReport(r) && !r.reviewedAt" class="g-badge banned">Prioritaire · mineure</span>
               <span class="g-badge" :class="r.reviewedAt ? 'v-accepted' : 'v-submitted'">
                 {{ r.reviewedAt ? "Traité" : "À traiter" }}
               </span>
@@ -302,7 +303,7 @@ import {
   unsuspendGaiaUserApi,
 } from "@/services/gaiaModeration.api";
 import { formatDate, formatDateTime } from "@/utils/format.utils";
-import { accountState, reportReasonLabel, requestedMediaLabel, verificationLabel } from "@/utils/gaia.utils";
+import { accountState, isChildSafetyReport, reportReasonLabel, requestedMediaLabel, verificationLabel } from "@/utils/gaia.utils";
 
 const tab = ref("review");
 const loading = ref(true);
