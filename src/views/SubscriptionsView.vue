@@ -57,6 +57,9 @@ const intervalLabel = (i) => (i === "year" ? "an" : "mois");
           <table class="data-table">
             <thead><tr><th>Offre</th><th>Abonnés</th><th>Revenu mensuel</th><th>Nouveaux</th><th>Résiliés</th></tr></thead>
             <tbody>
+              <tr v-if="!data.plans.length" class="muted-row">
+                <td colspan="5">Aucun abonné LoveList pour l'instant.</td>
+              </tr>
               <tr v-for="plan in data.plans" :key="plan.plan">
                 <td><b>{{ plan.plan }}</b> · {{ money(plan.unitAmount) }}/{{ intervalLabel(plan.interval) }}</td>
                 <td>{{ plan.activeCount }}</td>
