@@ -15,3 +15,7 @@ const PAYOUT_STATUS_LABELS = {
 };
 
 export const payoutStatusLabel = (status) => PAYOUT_STATUS_LABELS[status] || status;
+
+// Montant arrondi à l'euro (grands totaux des tableaux de bord).
+export const moneyRound = (value) =>
+  new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(value ?? 0);

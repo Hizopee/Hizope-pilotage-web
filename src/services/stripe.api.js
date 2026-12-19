@@ -19,3 +19,15 @@ export const getLovelistPayoutsApi = async (environment = "live") => {
   const { data } = await apiClient.get("/stripe/lovelist/payouts", { params: { environment } });
   return data;
 };
+
+// Encaissé par mois (EUR), du plus ancien au plus récent : base du CA par période.
+export const getStripeMonthlyApi = async (product, environment = "live", months = 24) => {
+  const { data } = await apiClient.get(`/stripe/${product}/monthly`, { params: { environment, months } });
+  return data;
+};
+
+// Abonnements Stripe (actifs par offre, nouveaux/résiliés du mois, historique, mouvements).
+export const getStripeSubscriptionsApi = async (product, environment = "live") => {
+  const { data } = await apiClient.get(`/stripe/${product}/subscriptions`, { params: { environment } });
+  return data;
+};

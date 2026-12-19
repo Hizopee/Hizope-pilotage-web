@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { money, formatDate, payoutStatusLabel } from "./format.utils";
+import { money, moneyRound, formatDate, payoutStatusLabel } from "./format.utils";
 
 describe("money", () => {
   it("formate un montant en euros (fr-FR)", () => {
@@ -28,5 +28,12 @@ describe("payoutStatusLabel", () => {
 
   it("renvoie le statut brut s'il est inconnu", () => {
     expect(payoutStatusLabel("weird")).toBe("weird");
+  });
+});
+
+describe("moneyRound", () => {
+  it("arrondit à l'euro", () => {
+    expect(moneyRound(12400.4)).toContain("12");
+    expect(moneyRound(12400.4)).not.toContain(",");
   });
 });
